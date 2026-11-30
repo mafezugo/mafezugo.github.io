@@ -1,3 +1,16 @@
+// Three-line menu button: opens and closes the section list on phones and tablets.
+(function(){
+  document.documentElement.classList.add('js');
+  var bar = document.querySelector('.bar'), btn = bar && bar.querySelector('.menu-btn');
+  if(!btn) return;
+  function set(open){ bar.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+  btn.addEventListener('click', function(){ set(!bar.classList.contains('open')); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && bar.classList.contains('open')){ set(false); btn.focus(); } });
+  document.addEventListener('click', function(e){ if(!bar.contains(e.target)) set(false); });
+  window.matchMedia('(min-width:901px)').addEventListener('change', function(m){ if(m.matches) set(false); });
+})();
+
 // Lightbox for project galleries: click a photo, then use arrows, swipe or Esc.
 (function(){
   var g = document.querySelector('.gallery'); if(!g) return;

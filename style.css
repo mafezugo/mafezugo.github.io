@@ -43,6 +43,20 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;margin:0;text-wrap:balance
 .bar nav a{text-decoration:none;font-size:1rem;letter-spacing:.06em;padding:8px 13px;border-radius:999px;white-space:nowrap;opacity:.88}
 .bar nav a:hover,.bar nav a[aria-current]{opacity:1;background:rgba(245,230,200,.16)}
 
+/* three-line menu button: shown on phones and tablets, the links fold into a dropdown */
+.menu-btn{display:none;margin-left:auto;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;padding:0 11px;border:1.5px solid rgba(245,230,200,.55);border-radius:12px;background:transparent;color:var(--bar-ink);cursor:pointer}
+.menu-btn span{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .25s ease,opacity .2s ease}
+.menu-btn:hover{background:rgba(245,230,200,.12)}
+.bar.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.bar.open .menu-btn span:nth-child(2){opacity:0}
+.bar.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+  .js .menu-btn{display:flex}
+  .js .bar nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;gap:2px;overflow:visible;background:var(--bar);border-top:1px solid rgba(245,230,200,.25);box-shadow:0 14px 24px -12px rgba(30,24,17,.5);padding:8px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));max-height:calc(100dvh - 60px);overflow-y:auto}
+  .js .bar.open nav{display:flex}
+  .js .bar nav a{font-size:1.1rem;padding:12px 16px;border-radius:12px}
+}
+
 /* home hero: outlined cream box over the faded frailejón */
 .hero{position:relative;padding-block:56px 36px;overflow:hidden}
 .hero .art{position:absolute;inset:0;margin:auto;width:min(980px,130%);height:100%;object-fit:contain;opacity:var(--hero-art-opacity);pointer-events:none}
@@ -140,3 +154,34 @@ dialog.lb::backdrop{background:rgba(30,24,17,.9)}
 .lb .next{right:max(10px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%)}
 .lb .n{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#F5E6C8;font-size:1rem;letter-spacing:.1em}
 @media (max-width:600px){.lb .stage{padding:60px 8px}}
+
+/* phones and small tablets */
+@media (max-width:600px){
+  body{font-size:17px}
+  .bar .home{font-size:1.1rem}
+  .hero{padding-block:32px 24px}
+  .hero .box{padding:24px 20px}
+  .panels{gap:14px;padding-block:12px 48px}
+  .panel .label{padding:6px 12px}
+  .banner .plate{padding:12px 26px;max-width:calc(100% - 32px)}
+  .banner .crumb{font-size:.85rem}
+  .intro{margin-top:24px}
+  .cards{gap:32px;padding-block:20px 56px}
+  .box{padding:16px 18px}
+  .proj{padding-block:24px 20px}
+  .proj .text p.lead,.about p.lead{font-size:1.35rem}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gallery button{border-radius:12px}
+  .pager a{flex:1 1 100%;text-align:center;font-size:1.05rem}
+  .about{gap:24px;padding-block:28px 48px}
+  .about .box{padding:20px}
+  .about .portrait{border-radius:32px}
+  .about .portrait img{border-radius:24px}
+  dl.meta{grid-template-columns:1fr;gap:2px}
+  dl.meta dd{margin-bottom:8px}
+  footer .wrap{flex-direction:column}
+}
+@media (max-width:360px){
+  .panels{grid-template-columns:1fr;max-width:260px}
+  .gallery{grid-template-columns:1fr}
+}
